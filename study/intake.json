@@ -1,0 +1,8 @@
+{
+  "upstream_commit": "e02303db605948dc5b966a4cc769ee2d6e2ec077",
+  "upstream_main_sha256": "a17b8fd2d7844267dbfab102800f484a5d2ebf8e4aa0397c3adb71aa89cebba5",
+  "paper": "https://homes.cs.washington.edu/~rjust/publ/tisane_chi_2022.pdf",
+  "paper_sha256": "515fc5688b2eee09de75a5727089426bb3c24e557341917736dd5a17c69551c9",
+  "paper_read": "25 pages, extracted lines 1\u20131222 read to EOF; author-homepage 16-page PDF has duplicated overlaid text and was superseded for reading",
+  "contact_check": "No name/email alias matches in original 294; no Gmail used; no outreach"
+}
