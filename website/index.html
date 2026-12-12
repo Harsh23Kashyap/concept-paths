@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="An auditable graph preflight study inspired by Tisane. Inspect paths, compare direct-edge checks and export a review."
+    />
+    <title>Concept Paths — a study-design review desk</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to graph review</a>
+    <header>
+      <a class="brand" href="#"
+        >Concept Paths<span aria-hidden="true">↗</span></a
+      >
+      <nav aria-label="Page">
+        <a href="#finding">Finding</a><a href="#desk">Review desk</a
+        ><a href="https://github.com/Harsh23Kashyap/concept-paths"
+          >Code &amp; evidence</a
+        >
+      </nav>
+      <div class="tools">
+        <button id="theme">Dark view</button
+        ><label
+          >Text
+          <select id="scale" aria-label="Text size">
+            <option value="1">100%</option>
+            <option value="1.2">120%</option>
+            <option value="1.5">150%</option>
+          </select></label
+        >
+      </div>
+    </header>
+    <main>
+      <section class="opening" id="finding">
+        <div>
+          <p class="eyebrow">Study-design tools / Tisane component study</p>
+          <h1>A relationship can be<br /><em>more than one edge.</em></h1>
+          <p class="lead">
+            Tisane’s paper allows conceptual paths. Its released preliminary
+            checks look for direct edges. What changes when the path becomes
+            visible?
+          </p>
+          <a class="cta" href="#desk"
+            >Trace an example <span aria-hidden="true">↘</span></a
+          >
+        </div>
+        <aside class="finding">
+          <span class="number">468</span>
+          <p>path-supported queries rejected by the direct checks</p>
+          <div
+            class="mini" role="img"
+            aria-label="468 false rejections out of 6516 primary queries"
+          >
+            <i></i>
+          </div>
+          <p class="small">
+            6,516 queries · all 543 four-variable causal DAGs. The path
+            extension matches our finite contract; this does not establish
+            better statistical models.
+          </p>
+        </aside>
+      </section>
+      <section id="desk" tabindex="-1" aria-labelledby="desk-title">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow">01 / Work through a design</p>
+            <h2 id="desk-title">Follow the reason.</h2>
+          </div>
+          <p>
+            Solid arrows: stated causes.<br />Dashed lines: association, not
+            causation.
+          </p>
+        </div>
+        <div class="workspace">
+          <div class="canvas">
+            <div class="presets" role="group" aria-label="Examples">
+              <button data-example="chain" aria-pressed="true">
+                Indirect relationship</button
+              ><button data-example="reverse" aria-pressed="false">
+                Reverse causal path</button
+              ><button data-example="direct" aria-pressed="false">
+                Direct agreement</button
+              ><button data-example="empty" aria-pressed="false">
+                Unrelated
+              </button>
+            </div>
+            <svg
+              id="graph"
+              viewBox="0 0 620 390"
+              role="img"
+              aria-labelledby="graph-title graph-desc"
+            >
+              <title id="graph-title">Study-design graph</title>
+              <desc id="graph-desc"></desc>
+            </svg>
+            <div class="playback">
+              <button id="play">Play path</button
+              ><button id="step">Next step</button
+              ><button id="reset">Reset trace</button
+              ><span id="trace" role="status">Ready to trace</span>
+            </div>
+            <div class="query">
+              <label
+                >Predictor
+                <select id="iv" aria-label="Predictor"></select></label
+              ><span aria-hidden="true">→</span
+              ><label
+                >Outcome
+                <select id="dv" aria-label="Outcome"></select></label
+              ><button id="edit">Edit graph</button>
+            </div>
+            <p class="small">
+              This browser checks graph relationships. It does not fit a model,
+              recommend an adjustment set, or identify a causal effect.
+            </p>
+          </div>
+          <aside class="verdicts">
+            <p class="eyebrow">Two preliminary checks</p>
+            <h3 id="outcome"></h3>
+            <div class="verdict">
+              <span>Released direct checks</span><strong id="baseline"></strong>
+              <p id="baseline-reason"></p>
+            </div>
+            <div class="verdict">
+              <span>Path-based extension</span><strong id="extension"></strong>
+              <p id="extension-reason"></p>
+            </div>
+            <p class="small">
+              Extension decisions implement an explicit contract. The complete
+              Tisane compiler has further assumptions and was not run here.
+            </p>
+            <details>
+              <summary>Show edges and certificate</summary>
+              <pre id="certificate"></pre>
+              <button id="copy">Copy certificate</button>
+            </details>
+          </aside>
+        </div>
+        <div class="review">
+          <div>
+            <label for="note">Your review rationale</label
+            ><textarea
+              id="note"
+              maxlength="10000"
+              rows="3"
+              placeholder="What relationship needs checking before modeling?"
+            ></textarea>
+            <div class="actions">
+              <button id="save">Save on this device</button
+              ><button id="clear">Clear</button
+              ><button id="undo" disabled>Undo clear</button
+              ><span id="saved" role="status"></span>
+            </div>
+          </div>
+          <div>
+            <p>Keep the graph and the reason together.</p>
+            <button class="primary" id="export">Export review JSON</button>
+            <p class="small">
+              Includes graph, query, both decisions, path certificates and your
+              rationale. Notes stay in this browser; no account or upload.
+            </p>
+          </div>
+        </div>
+        <details id="census">
+          <summary>Inspect the complete saved graph census</summary>
+          <p>
+            All 1,785 studied graphs, with all 12 ordered predictor/outcome
+            pairs available above. Cases are authored finite structures, not
+            sampled analyst projects.
+          </p>
+          <button id="load">Load saved graphs</button
+          ><label for="graph-picker">Saved graph</label>
+          <select id="graph-picker" disabled>
+            <option>Load the census first</option>
+          </select>
+          <p id="load-status" role="status"></p>
+        </details>
+      </section>
+      <section class="results">
+        <p class="eyebrow">02 / What was measured</p>
+        <h2>Contract disagreements, counted.</h2>
+        <p>
+          All cases were kept. The extension has zero disagreements with the
+          independent simple-path oracle in both cohorts. That is a conformance
+          result, not an effectiveness estimate.
+        </p>
+        <div class="bars">
+          <div>
+            <h3>Causal DAGs</h3>
+            <p>6,516 queries · 543 graphs</p>
+            <div class="bar-row">
+              <span>False rejection</span>
+              <div class="bar"><i style="width: 21.91%"></i></div>
+              <b>468</b>
+            </div>
+            <div class="bar-row">
+              <span>False acceptance</span>
+              <div class="bar"><i style="width: 0%"></i></div>
+              <b>0</b>
+            </div>
+          </div>
+          <div>
+            <h3>One association added</h3>
+            <p>14,904 queries · 1,242 graphs</p>
+            <div class="bar-row">
+              <span>False rejection</span>
+              <div class="bar"><i style="width: 78.09%"></i></div>
+              <b>1,668</b>
+            </div>
+            <div class="bar-row">
+              <span>False acceptance</span>
+              <div class="bar"><i class="other" style="width: 21.91%"></i></div>
+              <b>468</b>
+            </div>
+          </div>
+        </div>
+        <p class="small">
+          Bars show baseline disagreement counts on a common 2,136-query scale.
+          Primary and secondary cohorts are reported separately. No population
+          confidence intervals are inferred from an exhaustive authored census.
+        </p>
+      </section>
+      <details class="methods">
+        <summary>Methods, source boundaries &amp; next work</summary>
+        <div class="columns">
+          <div>
+            <h3>A small component, executed exactly</h3>
+            <p>
+              Two unmodified preliminary-check function bodies from Tisane
+              commit e02303d run against a minimal direct-edge graph interface.
+              The full compiler, model generation and fitting dependencies are
+              outside this experiment. Source inspection informed the protocol
+              before scoring; this was not a blinded discovery.
+            </p>
+            <p>
+              All acyclic directed graphs on A–D were enumerated. Each was
+              paired with all distinct predictor/outcome queries. The secondary
+              cohort adds exactly one association on a pair without a causal
+              edge.
+            </p>
+          </div>
+          <div>
+            <h3>What the extension promises</h3>
+            <p>
+              Accept a conceptual predictor-to-outcome path only when no
+              causal-only outcome-to-predictor path exists. Breadth-first search
+              supplies a witness. An independent permutation-based simple-path
+              oracle checks the contract. Downstream Tisane explanations still
+              expect direct edges: preflight alone is not a complete compiler
+              patch.
+            </p>
+            <h3>What remains untested</h3>
+            <p>
+              Multiple predictors, causal cycles, measurement/moderation edges,
+              real analyst graphs, fitted models and human comprehension. A
+              useful next study would test whether path certificates help
+              analysts notice mistaken relationships, without showing fitted
+              significance during authoring.
+            </p>
+          </div>
+        </div>
+        <p>
+          <a href="https://doi.org/10.1145/3491102.3501888"
+            >Jun, Seo, Heer &amp; Just, Tisane (CHI 2022)</a
+          >
+          ·
+          <a href="https://github.com/tea-lang-org/tisane"
+            >Original Apache-2.0 source</a
+          >
+          ·
+          <a
+            href="https://github.com/Harsh23Kashyap/concept-paths/blob/main/study/PROTOCOL.md"
+            >Frozen protocol</a
+          >
+          ·
+          <a
+            href="https://github.com/Harsh23Kashyap/concept-paths/blob/main/FINDINGS.md"
+            >Full findings</a
+          >
+        </p>
+      </details>
+    </main>
+    <footer>
+      Harsh Kashyap
+      <span
+        >Independent component study inspired by Tisane. No affiliation or
+        endorsement implied.</span
+      ><a href="https://github.com/Harsh23Kashyap/concept-paths">Repository</a>
+    </footer>
+    <dialog id="editor">
+      <form method="dialog">
+        <div class="section-top">
+          <h2>Edit a four-variable graph</h2>
+          <button value="cancel">Cancel</button>
+        </div>
+        <p>
+          Use causes for a directed edge or associates for a symmetric
+          relationship. Causal cycles and self edges are outside this desk.
+        </p>
+        <label for="graph-input">Graph JSON</label
+        ><textarea id="graph-input" rows="12" spellcheck="false"></textarea>
+        <p id="edit-error" role="alert"></p>
+        <button type="button" class="primary" id="apply">Apply graph</button>
+      </form>
+    </dialog>
+  </body>
+</html>

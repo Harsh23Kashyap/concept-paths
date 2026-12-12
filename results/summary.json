@@ -1,0 +1,36 @@
+{
+  "primary": {
+    "cases": 6516,
+    "graphs": 543,
+    "contract_accepts": 2484,
+    "baseline": {
+      "accepted": 2016,
+      "false_accepts": 0,
+      "false_rejects": 468
+    },
+    "extension": {
+      "accepted": 2484,
+      "false_accepts": 0,
+      "false_rejects": 0
+    },
+    "corrections": 468,
+    "regressions": 0
+  },
+  "secondary": {
+    "cases": 14904,
+    "graphs": 1242,
+    "contract_accepts": 7620,
+    "baseline": {
+      "accepted": 6420,
+      "false_accepts": 468,
+      "false_rejects": 1668
+    },
+    "extension": {
+      "accepted": 7620,
+      "false_accepts": 0,
+      "false_rejects": 0
+    },
+    "corrections": 2136,
+    "regressions": 0
+  }
+}
