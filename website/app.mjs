@@ -1,5 +1,6 @@
 import { inspect, validate, nodes } from "./engine.mjs";
 const $ = (id) => document.getElementById(id);
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const examples = {
   chain: {
     edges: [
@@ -40,6 +41,9 @@ function stop() {
   timer = null;
   $("play").textContent = "Play path";
 }
+reducedMotion.addEventListener("change", () => {
+  if (reducedMotion.matches) stop();
+});
 function pathNow() {
   return result.reverse || result.forward || [];
 }
@@ -190,7 +194,7 @@ $("play").onclick = () => {
   }
   step = 0;
   draw();
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (reducedMotion.matches) {
     $("trace").textContent = "Reduced motion: use Next step for the path.";
     return;
   }

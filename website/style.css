@@ -10,6 +10,7 @@
   --ink: #233a30;
   --muted: #546258;
   --line: #c1c9bd;
+  --control-line: #738172;
   --accent: #315c36;
   --soft: #e0e7d8;
   --warn: #8e422e;
@@ -37,6 +38,7 @@ body.dark {
   --ink: #f3f1df;
   --muted: #c2cdbf;
   --line: #637963;
+  --control-line: #8ba08b;
   --accent: #d0e5a9;
   --soft: #324a34;
   --warn: #ffc4a4;
@@ -54,7 +56,7 @@ textarea {
 }
 button,
 select {
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   background: var(--panel);
   border-radius: 5px;
   padding: 9px 13px;
@@ -359,7 +361,7 @@ svg {
 textarea {
   width: 100%;
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   border-radius: 4px;
   padding: 12px;
   margin: 8px 0;
@@ -647,3 +649,7 @@ dialog h2 {
 }
 
 @media(min-width:701px) and (max-width:1000px){#graph .node-label{font-size:28px}#graph .node-role{font-size:20px}}
+
+main {
+  overflow-wrap: anywhere;
+}

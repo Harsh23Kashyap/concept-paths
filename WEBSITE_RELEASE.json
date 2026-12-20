@@ -1,10 +1,11 @@
 {
-  "app.mjs": "81c2fadf85454de4231fbf03e0ecade56116096b3996f0790747fdfd498e3f7c",
+  "app.mjs": "aca0d105fbe8e00c3c9cb43b7ae752ae6be914bc1881ae236c97703fce837db6",
   "engine.mjs": "f3615a23b1398cad0599032f33e9beb9ee5e71495129aba70ac7b6e653a4ee35",
+  "favicon.svg": "17b9a6e1c2f4b5f44720c9945b69191f4f25e3dc576afe7854eecb83e77f67d0",
   "fonts/chivo/OFL.txt": "c9b69fa18c372df2b187b49efc57b1ea643b86a938e5af32f6b5a7af1017c891",
   "fonts/chivo/SOURCE.txt": "8d41537086dfd394f4b76b6b238680fb298a18c3c21122885e744e6fb5f08810",
   "fonts/chivo/chivo-normal-100-900-latin.woff2": "4b1f32027ce991997893f63a6b3bfd6ed887f1628b7baa2d3390d86bc67f6e28",
   "graphs.json": "2e74c2fdc2d686fbe79770074eba44b046b66effba18cb454c6e4fcf0aefa5a4",
-  "index.html": "c95013902e1c080958a71d9e18a2824dfc4d2cb9da5c743136bca773252c27b7",
-  "style.css": "c083cb942c02c1f28753b0ebc88ea4be839c0580256bacf421d31bb5269a2cd7"
+  "index.html": "1cd35ea66e699db175f9a7091e9fa3fed9afa585b13cc1d3f012fcc9dd8305cb",
+  "style.css": "14a96d5c7c98a4ee5ece0f2039fbdc14e45ec74d3c8f50e35caa350dbcc8d7d2"
 }
