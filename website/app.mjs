@@ -300,7 +300,9 @@ $("export").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 $("load").onclick = async () => {
-  $("load").disabled = true;
+  const loadButton = $("load");
+  if (loadButton.getAttribute("aria-disabled") === "true") return;
+  loadButton.setAttribute("aria-disabled", "true");
   $("load-status").textContent = "Loading saved graph census…";
   try {
     const response = await fetch("graphs.json");
@@ -332,7 +334,7 @@ $("load").onclick = async () => {
       `Could not load the census (${e.message}). Retry; the editable examples still work.`;
     $("load").textContent = "Retry loading";
   } finally {
-    $("load").disabled = false;
+    loadButton.removeAttribute("aria-disabled");
   }
 };
 $("graph-picker").onchange = () =>
